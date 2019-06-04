@@ -1,0 +1,1 @@
+About the advantages of using SCNvim specially together with Vim-Tidal
