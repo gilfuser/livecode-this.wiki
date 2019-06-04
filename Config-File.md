@@ -1,0 +1,1 @@
+Explain about the parameters in the config file that are counterpart of tidal_set_FX.scd and eventual differences from the default one
