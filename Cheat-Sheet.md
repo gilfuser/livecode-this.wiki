@@ -1,0 +1,1 @@
+All things to remember to navigate well in all the features of this setup
