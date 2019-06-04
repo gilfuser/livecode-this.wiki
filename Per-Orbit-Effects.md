@@ -1,0 +1,1 @@
+Explain about fxLib.scd and all inside it, FXXX_orbs.scd and the relation between orbits, Ndefs and buses.
