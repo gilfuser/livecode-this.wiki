@@ -1,1 +1,0 @@
-Explain What is made in SuperCollider, its role, starting up and how this part of the code is intertwined with SuperDirt and Tidal
