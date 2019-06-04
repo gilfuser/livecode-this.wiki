@@ -1,6 +1,6 @@
 **[Wiki](https://github.com/gilfuser/livecode-this/wiki)**
 
-**[SuperCollider stuff](https://github.com/gilfuser/livecode-this/wiki/SuperCollider-Stuff)**
+**SuperCollider stuff**
 
 * [VSTs](https://github.com/gilfuser/livecode-this/wiki/VSTs)
 
@@ -8,9 +8,9 @@
 
 * [set FX from Tidal](https://github.com/gilfuser/livecode-this/wiki/set-fx-from-tidal)
 
-**[SuperDirt Stuff](https://github.com/gilfuser/livecode-this/wiki/sd-stuff)**
+**SuperDirt Stuff**
 
-* **[extra synths and FX](https://github.com/gilfuser/livecode-this/wiki/extra-synths-and-effects)**
+* **extra synths and FX**
 
   * [extra dirty synths](https://github.com/gilfuser/livecode-this/wiki/dirty-synths)
 
