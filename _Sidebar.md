@@ -16,7 +16,7 @@
 
   * [extra dirty effects](https://github.com/gilfuser/livecode-this/wiki/dirty-effects)
 
-**[Tidal Stuff](https://github.com/gilfuser/livecode-this/wiki/tidal-stuff)**
+**Tidal Stuff**
 
 * [config file](https://github.com/gilfuser/livecode-this/wiki/tidal-config-file)
 
