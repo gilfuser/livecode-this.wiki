@@ -1,0 +1,1 @@
+Explain about VSTPlugin Extension, LinVst and wine for Linux users
