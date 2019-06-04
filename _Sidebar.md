@@ -1,16 +1,14 @@
 **[Wiki](https://github.com/gilfuser/livecode-this/wiki)**
 
-**[SuperCollider stuff](https://github.com/gilfuser/livecode-this/wiki/sc-stuff)**
+**[SuperCollider stuff](https://github.com/gilfuser/livecode-this/wiki/SuperCollider-Stuff)**
 
-* [VSTs](https://github.com/gilfuser/livecode-this/wiki/vsts)
+* [VSTs](https://github.com/gilfuser/livecode-this/wiki/VSTs)
 
-* [per-orbit effects](https://github.com/gilfuser/livecode-this/per-orbit-effects)
+* [per-orbit effects](https://github.com/gilfuser/livecode-this/Per-Orbit-Effects)
 
 * [set FX from Tidal](https://github.com/gilfuser/livecode-this/wiki/set-fx-from-tidal)
 
 **[SuperDirt Stuff](https://github.com/gilfuser/livecode-this/wiki/sd-stuff)**
-
-* [orbits, Ndefs and buses](https://github.com/gilfuser/livecode-this/wiki/orbits-ndefs-and-buses)
 
 * **[extra synths and FX](https://github.com/gilfuser/livecode-this/wiki/extra-synths-and-effects)**
 
