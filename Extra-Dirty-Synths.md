@@ -1,0 +1,1 @@
+Explain about the synths, its parameters, how to load'em, maybe audio examples?
