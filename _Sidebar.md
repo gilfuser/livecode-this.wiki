@@ -18,18 +18,18 @@
 
 **Tidal Stuff**
 
-* [config file](https://github.com/gilfuser/livecode-this/wiki/tidal-config-file)
+* [config file](https://github.com/gilfuser/livecode-this/wiki/Config-File)
 
 * [helpers file](https://github.com/gilfuser/livecode-this/wiki/helpers-file)
 
-**[(Neo)Vim-Tidal Stuff](https://github.com/gilfuser/livecode-this/wiki/neovim-stuff)**
+**[(Neo)Vim-Tidal Stuff](https://github.com/gilfuser/livecode-this/wiki/(Neo)Vim-Tidal)**
 
-* [(neo)vim config file](https://github.com/gilfuser/livecode-this/wiki/neovim-config-file)
+* [(neo)vim config file](https://github.com/gilfuser/livecode-this/wiki/Config-File)
 
-* [snippets](https://github.com/gilfuser/livecode-this/wiki/snippets)
+* [snippets](https://github.com/gilfuser/livecode-this/wiki/Snippets)
 
 **More**
 
-* [SCNvim](https://github.com/gilfuser/livecode-this/wiki/scnvim)
+* [SuperCollider + NeoVim](https://github.com/gilfuser/livecode-this/wiki/SuperCollider-plus-NeoVim)
 
-[cheat sheet](https://github.com/gilfuser/livecode-this/wiki/cheatsheet)
+* [cheat sheet](https://github.com/gilfuser/livecode-this/wiki/Cheat-Sheet)
