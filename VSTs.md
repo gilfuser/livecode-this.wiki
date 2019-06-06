@@ -32,7 +32,7 @@ If you use Linux and want to use Windows VSTs you can have them using [LinVST](h
 My Linux distro (Ubuntu Studio 18.04) already have Wine all setup in it, so I didn't have to set it myself. Check if yours also have it. This will greatly simplify this step for you.
 
 To install a VST execute `wine your-downloaded-vst-installer.exe`  
-Pay atention on where it will be installed, you will need this path later when opening the VST, like here:  
+Pay attention on where it will be installed, you will need this path later when opening the VST, like here:  
 `~eqOrb0.open( "/home/gilfuser/.wine/drive_c/Program Files/Steinberg/VSTPlugins/TDR Nova.so")`
 
 [go to top](#use-vsts-in-tidal)
@@ -87,7 +87,7 @@ SynthDef(\insertVst, { | bus |
 }).add;
 ```
 
-The others are **Synths** from specific SynthDefs with specific arguments that are passed to a parameter array. More on that on the section [Mapping Parameters](#mapping-paramenters)
+The others are **Synths** from specific SynthDefs with specific arguments that are passed to a parameter array. More on that on the section [Mapping Parameters](#mapping-parameters)
 
 [go to top](#use-vsts-in-tidal)  
 
@@ -141,13 +141,13 @@ p 1 $ "acid"
 
 ![instrument gui and editor](images/vst-instrument-params.png)
 
-To find the parameters you want to tweak and their numbers open both the instrument gui and aditor at the same time: `~talnoise.gui` (which is the QT interface) and `~talnoise.editor` (the native VST GUI)
+To find the parameters you want to tweak and their numbers open both the instrument GUI and aditor at the same time: `~talnoise.gui` (which is the QT interface) and `~talnoise.editor` (the native VST GUI)
 
 #### MAC users are advised in the VSTPlugin repository website to not let the *editor* opened while live-coding, but there's no problem to use here and close it afterwards
 
 > ...  
 On MacOS, however, because of technical limitations the GUI must run on the main thread1 - which happens to be the audio thread in Pd...  
-Until we've found a better solution, macOS users are adviced to keep native GUI windows closed in low-latency realtime situations to avoid audio hick-ups.
+Until we've found a better solution, macOS users are advised to keep native GUI windows closed in low-latency realtime situations to avoid audio hick-ups.
 
 Find the parameter you'd like to play with, take its number. You will use them in a *params* array inside the SynthDefs.
 
@@ -230,8 +230,8 @@ Now your parameter is mapped. Just don't play with the parameters and play notes
 
 As soon as you have mapped all the parameters all the parameters you want **don't forget** to save it.  
 This will be done in the native GUI. The name of the button and interface to do it varies.  
-In Tal-NoiseMaker it calls **Save Preset** and you'll have to load it everytime you open it.
-In Phosycon is in **Options/Midi Control in a floppy-disk icon** and you don't need to load it everytime you use if you check **Default map** and point to the preset you saved.
+In Tal-NoiseMaker it calls **Save Preset** and you'll have to load it every time you open it.
+In Phosycon is in **Options/Midi Control in a floppy-disk icon** and you don't need to load it every time you use if you check **Default map** and point to the preset you saved.
 
 ---
 
