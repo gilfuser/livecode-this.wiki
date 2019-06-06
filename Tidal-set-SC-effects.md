@@ -32,7 +32,7 @@ That's actually the simplest part. All you need to do is to include the paramete
 
 Your Tidal's config file will be slightly different depending on whether you are using Atom, emacs or Vim-Tidal.
 
-The parameters for the VSTs are always `pF`, meaning they sould be floats (between 0 and 1).
+The parameters for the VSTs are always `pF`, meaning they should be floats (between 0 and 1).
 
 ```haskell
 -- VST reberb
@@ -55,7 +55,7 @@ clamp = pF "clamp"
 relax = pF "relax"
 ```
 
-If you have choosen to control your VSTs MIDI style, unless you want to *patternize* this, you can have descriptive names instead of using in yout Tidal patterns `ccv` (control values) and `ccn` (control numbers) like this:
+If you have chosen to control your VSTs MIDI style, unless you want to *patternize* this, you can have descriptive names instead of using in yout Tidal patterns `ccv` (control values) and `ccn` (control numbers) like this:
 
 ```haskell
 -- phosycon
@@ -86,11 +86,11 @@ OSCdef(\oscFromTidal, { |msg|
 ```
 
 Inside the OSCdef we are using there's a **MFdef**.  
-MFdef is great and a often overlooked feature of the *JitLib*. It allows great flexibility spetially to hold values and use them across functions you write inside of it.
+MFdef is great and a often overlooked feature of the *JitLib*. It allows great flexibility specially to hold values and use them across functions you write inside of it.
 
 > a named MFunc, a proxy for multiple modal functions
 
-By using the beloved MFdef inside the OSCdef we can use the incomming keys and values in any function.  
+By using the beloved MFdef inside the OSCdef we can use the incoming keys and values in any function.  
 In our case we are setting the value of the *theHub* MFdef as the argument `msg` from its surrounding OSCdef. The OSC messages flow directly from the latter to the former and we can use them in the functions described next by having in them the argument `msg` again.
 
 Here is the simplest example you will find commented in Tidal_set_FX.scd:
@@ -105,7 +105,7 @@ If you change e.g. the *post* function at any time, re-evaluating the `.add` par
 
 ### setOrb
 
-We need a way to point the incomming values and keys to the right *Orbit-Ndef*, otherwise when you use a parameter in Tidal it will change the values from all of them. That's what the **setOrb** function is for. It gets the value from the key `\orbit` and use it to form the key of one of the four Ndefs we are using, e.g. `Ndef(\orb0)`. It will then set the value of `q.orbz` with it.
+We need a way to point the incoming values and keys to the right *Orbit-Ndef*, otherwise when you use a parameter in Tidal it will change the values from all of them. That's what the **setOrb** function is for. It gets the value from the key `\orbit` and use it to form the key of one of the four Ndefs we are using, e.g. `Ndef(\orb0)`. It will then set the value of `q.orbz` with it.
 
 ### setVST
 
@@ -120,7 +120,7 @@ We'll be using **key** and indices **i** to find what we need.
 
 ### switch
 
-This is a Control Structure not as often used as `if` statements but by using it we avoid nested *if statements*. Take look of the explanation of what it is exacltly from the SC Help:
+This is a Control Structure not as often used as `if` statements but by using it we avoid nested *if statements*. Take look of the explanation of what it is exactly from the SC Help:
 
 > Object implements a switch method which allows for conditional evaluation with multiple cases. These are implemented as pairs of test objects (tested using if this == test.value) and corresponding functions to be evaluated if true. The switch statement will be inlined if the test objects are all Floats, Integers, Symbols, Chars, nil, false, true and if the functions have no variable or argument declarations. The inlined switch uses a hash lookup (which is faster than nested if statements), so **it should be very fast and scale to any number of clauses**.
 
