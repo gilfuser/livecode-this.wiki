@@ -5,15 +5,22 @@ The extra tidal synths and effects are set in a more usual way and also explaine
 
 Parameter names are the keys used for the OSC communication between Tidal and SuperCollider. They exist in both sides so one can understand each other and address the values to the right Synths. In the Synths, by the way, they are called arguments which are used for any possible external control.
 
+* [Parameters](#parameters)
+* [The Tidal side](#the-tidal-side)
+* [The SuperCollider side](#the-uperCollider-side)
+* [Use VSTs "native" parameter values](#use-vsts-native-parameter-values)
+
 ---
 
-## Specs from Orbits-Ndefs
+## Parameters
 
-The Ndefs which sound inputs are the Tidal Orbits output have parameters - called Specs in that case - referencing to the effects that are inserted in them through the ProxyChain.
+### Specs from Orbits-Ndefs
+
+The Ndefs which sound inputs are the Tidal Orbits output have parameters - mapped through **Spec**s - referencing to the effects that are inserted in them through the ProxyChain.
 
 You can check their minimum and maximum values in the files FX/fxLib.scd and FX/FXXX_orbs.scd
 
-## Parameters from VSTs
+### Parameters from VSTs
 
 In the way we are controlling the VSTs parameters, through `.set`, we use values from 0 to 1. There's a way to use the actual parameters values to be more descriptive. I'll explain how more below.
 
@@ -175,3 +182,5 @@ SynthDef(\vst_tal, { | out bypass = 0 tvolume = 0.5 tcutoff = 1, lfo1rate = 0.5 
 ```
 
 In this example the values are mapped using a `explin` (exponential to linear) because - like most of the frequency related parameters - this is how the *LFO1 Rate* works. If we had a linear parameter we would have used `linlin` instead.
+
+[back to top](#tidal-set-efects-in-superCollider)
