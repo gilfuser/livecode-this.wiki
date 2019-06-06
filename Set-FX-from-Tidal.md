@@ -1,1 +1,0 @@
-Explain about control buses, mappings, intertwined stuff, tidal_set_FX.scd and all inside it, and the Tidal config part of it.

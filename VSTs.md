@@ -63,13 +63,6 @@ I recommend you to take a look at the SuperCollider Help System to have a good u
 
 ## **[FX/vstPlugin.scd](https://github.com/gilfuser/livecode-this/blob/master/FX/vstPlugin.scd)**
 
-### VARIABLE CREATION WARNING
-
-In this file six **Control Buses** are created and mapped to reverbs parameters to allow Tidal to control them.  
-They reappear in the file [interface/tidal_set_FX.scd](https://github.com/gilfuser/livecode-this/blob/master/interface/tidal_set_FX.scd)
-
-`~vwet` `~vdry` `~vdelay` `~vsize` `~vlocut` `~vhicut`
-
 ### VARIABLE DEPENDENCY WARNING
 
 `~dirt` `q.orb0` `q.orb1` `q.orb2` `q.orb3`  
@@ -86,7 +79,7 @@ The VSTs are being used in different ways:
 * **single effects** - reverb
 * **instrument** - a synth
 
-All the effects are **Synths** of one **SynthDef**
+All the effects that aren't modulated by Tidal are **Synths** of this **SynthDef**:
 
 ```supercollider
 SynthDef(\insertVst, { | bus |
@@ -94,17 +87,9 @@ SynthDef(\insertVst, { | bus |
 }).add;
 ```
 
-This is the **SynthDef** for the instrument:
+The others are **Synths** from specific SynthDefs with specific arguments that are passed to a parameter array. More on that on the section [Mapping Parameters](#mapping-paramenters)
 
-```supercollider
-SynthDef(\vst_istrument, {arg out;
-  OffsetOut.ar(out, VSTPlugin.ar(nil, ~dirt.numChannels));
-}).add;
-```
-
-Note that there's no sound input in the VSTPlugin (`nil`)
-
-[go to top](#use-vsts-in-tidal)
+[go to top](#use-vsts-in-tidal)  
 
 #### Master Effect
 
@@ -139,7 +124,7 @@ Again replaces the orbit dry bus and runs inside its group
 
 [TAL-NoiseMaker](https://tal-software.com/products/tal-noisemaker)
 
-I'm using orbit 2 and 3 dry buses as outputs, but it could be any others, including both instruments in the same one.
+I'm using orbit 2 and 3 dry buses as outputs for the instruments, but it could be any others, including both instruments in the same one.
 
 After creating the synth **add it as midi to Tidal** with e.g.
 `~dirt.soundLibrary.addMIDI(\acid, ~acid.midi);` where `~acid` is the VSTPluginController. So, will you will be able to play it in Tidal like any instrument like so:
@@ -154,47 +139,54 @@ p 1 $ "acid"
 
 ### Mapping Parameters
 
-As I told at the *variable creation warning*, six [control buses](http://doc.sccode.org/Classes/Bus.html#*control) are created to interface the control of Tidal of six parameters of the reverbs. Each with four channels, one for each of the four revers created, one for each of the four orbits.
+![instrument gui and editor](images/vst-instrument-params.png)
+
+To find the parameters you want to tweak and their numbers open both the instrument gui and aditor at the same time: `~talnoise.gui` (which is the QT interface) and `~talnoise.editor` (the native VST GUI)
+
+#### MAC users are advised in the VSTPlugin repository website to not let the *editor* opened while live-coding, but there's no problem to use here and close it afterwards
+
+> ...  
+On MacOS, however, because of technical limitations the GUI must run on the main thread1 - which happens to be the audio thread in Pd...  
+Until we've found a better solution, macOS users are adviced to keep native GUI windows closed in low-latency realtime situations to avoid audio hick-ups.
+
+Find the parameter you'd like to play with, take its number. You will use them in a *params* array inside the SynthDefs.
+
+#### The reverb SynthDef
 
 ```supercollider
-~vwet = Bus.control(s, 4);
-~vdry = Bus.control(s, 4);
-~vdelay = Bus.control(s, 4);
-~vsize = Bus.control(s, 4);
-~vlocut = Bus.control(s, 4);
-~vhicut = Bus.control(s, 4);
+SynthDef(\vst_verb, { | bus bypass = 0 vwet = 0.2 vdry = 1 delay = 0.1 vsize = 0.60 vlocut = 0.7 vhicut = 0.25 |
+  ReplaceOut.ar( bus, VSTPlugin.ar( In.ar(bus, ~dirt.numChannels), ~dirt.numChannels, bypass,
+    params: [1, vwet, 2, vdry, 3, delay, 4, vsize, 5, vlocut, 6, vhicut] )
+  );
+}).add;
 ```
 
-The verbs parameters are mapped to the control buses using their paramenters numbers and a subBus index that correspond to their orbits indexes (just to keep everithing aligned).
-
-For the reverb in orbit 0:
+#### The Phosycon SynthDef
 
 ```supercollider
-~verbOrb0.map(1, ~vwet.subBus(0));
-~verbOrb0.map(2, ~vdry.subBus(0));
-~verbOrb0.map(3, ~vdelay.subBus(0));
-~verbOrb0.map(4, ~vsize.subBus(0));
-~verbOrb0.map(5, ~vlocut.subBus(0));
-~verbOrb0.map(6, ~vhicut.subBus(0));
+SynthDef(\vst_acid, { | out bypass = 0 acutoff = 1 areson = 0.5 asweept = 1 aenvmod = 1 aenvatt = 0 aenvdec = 0.5 aaccdec = 0.5 aenvacc = 0.5 |
+  OffsetOut.ar(out, VSTPlugin.ar( nil, ~dirt.numChannels, bypass,
+    params: [2, acutoff, 3, areson, 4, asweept, 5, aenvmod, 6, aenvatt, 7, aenvdec, 8, aaccdec, 9, aenvacc ] )
+  );
+}).add;
 ```
 
-To find the parameters numbers I opened a gui of a reverb and took note of them (although there must be a better way).  
-`~verbOrb0.gui`
+Give the name you want to the parameters just having in mind that they should not collide.
 
-**THE COUNTER-PARTS to make this magic happens are in [interface/tidal_set_FX.scd](https://github.com/gilfuser/livecode-this/blob/master/interface/tidal_set_FX.scd) and in [Tidal.ghci](#https://github.com/gilfuser/livecode-this/blob/master/Tidal.ghci)**
+**THE COUNTER-PARTS to make this magic happens are in [interface/tidal_set_FX.scd](https://github.com/gilfuser/livecode-this/blob/master/interface/tidal_set_FX.scd) and in [Tidal.ghci](https://github.com/gilfuser/livecode-this/blob/master/Tidal.ghci)**
 
-In the former with this part:
+In the former you will find something like this:
 
 ```supercollider
-{ \vwet } { ~vwet.setPairs( q.vstorb.asInteger, msg[i+1].asFloat ) }
-{ \vdry } { ~vdry.setPairs( q.vstorb.asInteger, msg[i+1].asFloat ) }
-{ \vdelay } { ~vdelay.setPairs(q.vstorb.asInteger, msg[i+1].asFloat ) }
-{ \vsize } { ~vsize.setPairs( q.vstorb.asInteger, msg[i+1].asFloat ) }
-{ \vlocut } { ~vlocut.setPairs(q.vstorb.asInteger, msg[i+1].asFloat ) }
-{ \vhicut } { ~vhicut.setPairs( q.vstorb.asInteger, msg[i+1].asFloat ) }
+{ \vwet } { q.verbs[q.vstorb].synth.set( key, msg[i+1].asFloat ) }
+{ \vdry } { q.verbs[q.vstorb].synth.set( key, msg[i+1].asFloat ) }
+{ \vdelay } { q.verbs[q.vstorb].synth.set( key, msg[i+1].asFloat ) }
+{ \vsize } { q.verbs[q.vstorb].synth.set( key, msg[i+1].asFloat ) }
+{ \vlocut } { q.verbs[q.vstorb].synth.set( key, msg[i+1].asFloat ) }
+{ \vhicut } { q.verbs[q.vstorb].synth.set( key, msg[i+1].asFloat ) }
 ```
 
-For the latter with this:
+In the later like this:
 
 ```haskell
 vwet = pF "vwet"
@@ -205,25 +197,19 @@ vlocut = pF "vlocut"
 vhicut = pF "vhicut"
 ```
 
-You will understand this better and in context after reading the pages [set FX from Tidal](https://github.com/gilfuser/livecode-this/wiki/set-fx-from-tidal) and [config file](https://github.com/gilfuser/livecode-this/wiki/Config-File)
+You will understand this better and in context after reading the pages [Tidal set SC Effects](https://github.com/gilfuser/livecode-this/wiki/Tidal-set-SC-Effects) and [config file](https://github.com/gilfuser/livecode-this/wiki/Config-File)
+
+For know have in mind that those are related to the parameters you saw [here](#the-reverb-synthdef)
 
 [go to top](#use-vsts-in-tidal)
 
 ---
 
-### Instrument Parameters
+### Mapping Parameters the MIDI Way
 
-![instrument gui and editor](images/vst-instrument-params.png)
+There's another way of mapping parameters much like you would do to any MIDI instrument. It won't rely on any other SuperCollider thing, but it has a huge downside, at least in my experience: there's a gap between the moment the instrument is played and the moment that the parameter changes.
 
-Like the VST effects, the best way I found to find the parameters I want to tweak and their numbers is opening both the instrument gui and aditor at the same time: `~talnoise.gui` (which is the QT interface) and `~talnoise.editor` (the native VST GUI)
-
-#### MAC users are advised in the VSTPlugin repository website to not let the *editor* opened while live-coding, but there's no problem to use here and close it afterwards
-
-> ...  
-On MacOS, however, because of technical limitations the GUI must run on the main thread1 - which happens to be the audio thread in Pd...  
-Until we've found a better solution, macOS users are adviced to keep native GUI windows closed in low-latency realtime situations to avoid audio hick-ups.
-
-Find the parameter you'd like to play with, take its number.
+If you prefer to do it the MIDI way follow the next steps instead of the method above.
 
 **Enable MIDI Learn or MIDI Map in the editor (native VST GUI)**  
 **Move The fader or knob of the parameter you choose**
@@ -246,6 +232,8 @@ As soon as you have mapped all the parameters all the parameters you want **don'
 This will be done in the native GUI. The name of the button and interface to do it varies.  
 In Tal-NoiseMaker it calls **Save Preset** and you'll have to load it everytime you open it.
 In Phosycon is in **Options/Midi Control in a floppy-disk icon** and you don't need to load it everytime you use if you check **Default map** and point to the preset you saved.
+
+---
 
 ### Learn more
 

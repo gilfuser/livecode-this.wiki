@@ -6,7 +6,7 @@
 
 * [per-orbit effects](https://github.com/gilfuser/livecode-this/Per-Orbit-Effects)
 
-* [set FX from Tidal](https://github.com/gilfuser/livecode-this/wiki/set-fx-from-tidal)
+* [Tidal set SC effects](https://github.com/gilfuser/livecode-this/wiki/Tidal-set-SC-Effects)
 
 **SuperDirt Stuff**
 
